@@ -1,8 +1,9 @@
 """Google Forms test runner using direct HTTPS submissions.
 
 The program reads public form metadata, creates random answers, and posts those
-answers to the form's own ``formResponse`` endpoint.  The browser is opened once
-for visibility; no browser clicks or terminal confirmation are required.
+answers to the form's own ``formResponse`` endpoint.  The system's default browser
+is opened once for visibility; no particular browser, browser clicks, or terminal
+confirmation are required.
 """
 
 from __future__ import annotations
@@ -261,6 +262,7 @@ def _prefilled_url(url: str, answers: dict[str, list[str]]) -> str:
 
 
 def _opera_paths() -> Iterable[Path]:
+    """Yield common Opera locations for the optional last-resort fallback."""
     roots = [
         os.environ.get("LOCALAPPDATA"),
         os.environ.get("PROGRAMFILES"),
@@ -272,8 +274,8 @@ def _opera_paths() -> Iterable[Path]:
 
 
 def open_form(url: str) -> bool:
-    """Open in the OS default browser, falling back to an installed Opera."""
-    print("[form-test] Opening form in browser...")
+    """Open in the OS default browser; optionally fall back to Opera."""
+    print("[form-test] Opening form in the system default browser...")
     try:
         if webbrowser.open(url, new=2, autoraise=True):
             return True
@@ -283,6 +285,7 @@ def open_form(url: str) -> bool:
     for path in _opera_paths():
         if path.is_file():
             try:
+                print("[form-test] Trying the optional Opera fallback...")
                 return webbrowser.BackgroundBrowser(str(path)).open(url, new=2)
             except (OSError, webbrowser.Error):
                 continue

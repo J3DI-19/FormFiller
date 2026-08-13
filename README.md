@@ -5,7 +5,8 @@ Forms that you own or have permission to test.
 
 Google Form Tester discovers supported questions, selects synthetic answers, and
 submits up to 50 responses in one session. It uses only Python's standard library,
-so there are no packages, browser drivers, or automation frameworks to install.
+so there are no packages, browser drivers, automation frameworks, or specific web
+browsers to install.
 
 > **Responsible use:** Only run this tool against forms you own or are explicitly
 > authorized to test. Do not use generated responses as genuine survey data, to
@@ -41,7 +42,7 @@ synthetic data is allowed and label it clearly if permission is granted.
 - Random 1–3 second pause between submissions
 - Up to three retries for transient network failures
 - Opens the form once in the system default browser for visibility
-- Opera fallback when Windows cannot open the registered default browser
+- Optional Opera fallback when Windows cannot open the registered default browser
 - Graceful Ctrl+C handling
 - No external Python dependencies
 
@@ -51,6 +52,10 @@ synthetic data is allowed and label it clearly if permission is granted.
 - Internet access
 - A public Google Form that accepts responses
 - Ownership of, or explicit permission to test, the form
+
+Opera is **not required**. The script works with whichever browser your operating
+system has registered as the default, including Chrome, Edge, Firefox, Brave, or
+Opera.
 
 Forms requiring sign-in, CAPTCHA, or file uploads are not supported. Google may
 change its public Forms page format at any time, which can affect field discovery.
@@ -119,19 +124,25 @@ Some specialized, validated, multi-page, or newly introduced question formats ma
 not work correctly. Always inspect the resulting responses before relying on a
 test run.
 
-## Using Opera on Windows
+## Browser behavior
 
-Python first asks Windows to open the form in the system default browser. To use
-Opera:
+Python asks the operating system to open the form in its default browser. Browser
+automation is not used, so the automatic submissions continue even if the visible
+tab is closed.
+
+### Optional: using Opera on Windows
+
+You only need these steps if you personally want Opera to be your default browser:
 
 1. Open **Windows Settings**.
 2. Go to **Apps > Default apps**.
 3. Select **Opera**.
 4. Set Opera as the default application for HTTP and HTTPS links.
 
-If Windows cannot launch its registered default browser, the script checks common
-Opera installation locations as a fallback. The visible browser tab is
-informational; closing it does not stop automatic submissions.
+If Windows cannot launch its registered default browser and Opera happens to be
+installed, the script checks common Opera installation locations as an optional
+fallback. If Opera is not installed, automatic submissions still continue; only
+the informational browser tab may fail to open.
 
 ## How it works
 
